@@ -856,6 +856,9 @@ function stopStems(){
 }
 function syncStems(master,playing,force=false){
   recording.muted=stemsMode.checked;
+  const count=stems.filter(stem=>stem.control.checked).length;
+  // Headroom measured from Lotus's loudest combination at each track count.
+  const level=[0,.94,.55,.53,.51][count]??.9/Math.max(1,count);
   for(const stem of stems){
     const media=stem.element,target=master+stem.shift;
     const audible=stemsMode.checked&&stem.control.checked&&target>=0&&target<media.duration;
@@ -864,9 +867,25 @@ function syncStems(master,playing,force=false){
       if(!media.paused)media.pause();
       continue;
     }
-    media.playbackRate=recording.playbackRate;
-    if(media.readyState&&(force||media.paused||Math.abs(media.currentTime-target)>.055)){
-      media.currentTime=target;
+    const speed=recording.playbackRate;
+    if(media.volume!==level)media.volume=level;
+    if(force||media.paused){
+      if(media.readyState&&Math.abs(media.currentTime-target)>.012)media.currentTime=target;
+      if(media.playbackRate!==speed)media.playbackRate=speed;
+      stem.lastSeek=master;
+      stem.nextAdjustment=master+.25;
+    }else if(!media.seeking&&media.readyState>=2&&master>=(stem.nextAdjustment??0)){
+      stem.nextAdjustment=master+.25;
+      const drift=target-media.currentTime;
+      const overdue=master-(stem.lastSeek??-Infinity)>3;
+      if(Math.abs(drift)>.32&&overdue){
+        media.currentTime=target;
+        stem.lastSeek=master;
+      }else{
+        const correction=Math.abs(drift)<.022?0:Math.min(.022,Math.max(-.022,drift*.14));
+        const corrected=Math.max(.25,speed+correction);
+        if(Math.abs(media.playbackRate-corrected)>.002)media.playbackRate=corrected;
+      }
     }
     if(media.paused&&!stem.starting&&media.readyState){
       stem.starting=true;
