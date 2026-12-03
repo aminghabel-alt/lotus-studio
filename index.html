@@ -180,6 +180,11 @@ html[lang="en"] header .credit {
 #metronome{display:inline-grid;place-items:center;min-height:38px;min-width:36px;padding:4px}
 #metronome[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#171409}
 .metro-display,.metro-meter{font-size:13px;font-variant-numeric:tabular-nums;color:#eee5c6;background:#2c2a22;padding:3px 6px;border-radius:4px}
+
+.global-loop-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+.global-loop-controls label{font-size:14px}
+.global-loop-controls #loop-toggle{min-width:36px;min-height:34px;padding:4px}
+.global-loop-controls #loop-toggle .lotus-icon{width:21px;height:21px}
 </style>
 <main>
 <header>
@@ -238,6 +243,11 @@ html[lang="en"] header .credit {
 <input id="seek" type="range" min="0" value="0" step=".001" aria-label="موقعیت پخش" data-fa-label="موقعیت پخش" data-en-label="Playback position">
 <output id="time" for="seek"></output>
 </div>
+<div class="global-loop-controls" aria-label="حلقهٔ تمرینی" data-fa-label="حلقهٔ تمرینی" data-en-label="Practice loop"><label><span data-fa="طول حلقه" data-en="Loop length">طول حلقه</span> <select id="loop-length"><option value="2" data-fa="۲ میزان" data-en="2 bars">۲ میزان</option><option value="4" data-fa="۴ میزان" data-en="4 bars">۴ میزان</option><option value="8" data-fa="۸ میزان" data-en="8 bars">۸ میزان</option><option value="custom" data-fa="دلخواه" data-en="Custom">دلخواه</option></select></label>
+<label id="custom-loop-label" hidden><span data-fa="تعداد میزان" data-en="Bars">تعداد میزان</span> <input id="custom-loop" type="text" inputmode="numeric" value="۶" size="4" aria-describedby="loop-length-error"></label>
+<button id="loop-toggle" type="button" aria-pressed="false"><svg class="lotus-icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7H7a4 4 0 0 0-4 4m15-4-3-3m3 3-3 3M6 17h11a4 4 0 0 0 4-4M6 17l3 3m-3-3 3-3"/></svg><span class="sr-label" id="loop-label">حلقه خاموش</span></button>
+</div>
+<p class="hint" id="loop-length-error" role="status" hidden></p>
 <h2 class="harmony-title" id="harmony-title"><span data-fa="آکوردها · چهار میزان" data-en="Chords · Four bars">آکوردها · چهار میزان</span></h2>
 <div id="harmony-strip" aria-labelledby="harmony-title"></div>
 <div class="scroll" id="scroll" tabindex="0" aria-label="نمای دسته و موقعیت نت‌ها" data-fa-label="نمای دسته و موقعیت نت‌ها" data-en-label="Fretboard and note positions">
@@ -262,11 +272,8 @@ html[lang="en"] header .credit {
 <button id="rhythm-pair" type="button" data-fa="بیس + درامز" data-en="Bass + drums">بیس + درامز</button>
 <button id="rhythm-drums" type="button" data-fa="فقط درامز" data-en="Drums only">فقط درامز</button>
 <button id="rhythm-full" type="button" data-fa="کل آهنگ" data-en="Full mix">کل آهنگ</button>
-<label><span data-fa="طول حلقه" data-en="Loop length">طول حلقه</span> <select id="loop-length"><option value="2" data-fa="۲ میزان" data-en="2 bars">۲ میزان</option><option value="4" data-fa="۴ میزان" data-en="4 bars">۴ میزان</option><option value="8" data-fa="۸ میزان" data-en="8 bars">۸ میزان</option><option value="custom" data-fa="دلخواه" data-en="Custom">دلخواه</option></select></label>
-<label id="custom-loop-label" hidden><span data-fa="تعداد میزان" data-en="Bars">تعداد میزان</span> <input id="custom-loop" type="text" inputmode="numeric" value="۶" size="4" aria-describedby="loop-length-error"></label>
-<button id="loop-toggle" type="button" aria-pressed="false"><svg class="lotus-icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7H7a4 4 0 0 0-4 4m15-4-3-3m3 3-3 3M6 17h11a4 4 0 0 0 4-4M6 17l3 3m-3-3 3-3"/></svg><span class="sr-label" id="loop-label">حلقه خاموش</span></button>
 </div>
-<p class="hint" id="loop-length-error" role="status" hidden></p>
+
 <div id="groove-grid" aria-label="میزان‌ها و جای ضربه‌ها" data-fa-label="میزان‌ها و جای ضربه‌ها" data-en-label="Bars and hit positions"></div>
 <div class="groove-key"><span class="paired"><span data-fa="طلایی · شروع بیس نزدیک ضربهٔ کیک" data-en="Gold · Bass and kick start close together">طلایی · شروع بیس نزدیک ضربهٔ کیک</span></span></div>
 <p class="hint"><span data-fa="ضربه‌ها از روی صدای ضبط‌شده تخمین زده شده‌اند. برچسب‌های کیک، اسنر و های‌هت تقریبی‌اند و علامت‌های کم‌رنگ اطمینان کمتری دارند." data-en="Hits are estimated from the recording. Kick, snare and hi-hat labels are approximate. Faded marks indicate lower confidence.">ضربه‌ها از روی صدای ضبط‌شده تخمین زده شده‌اند. برچسب‌های کیک، اسنر و های‌هت تقریبی‌اند و علامت‌های کم‌رنگ اطمینان کمتری دارند.</span></p>
