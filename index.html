@@ -207,7 +207,7 @@ html[lang="en"] header .credit {
 .custom-loop-fields[hidden],#loop-length-error[hidden]{display:none}
 .custom-loop-fields input{width:3.6em;padding:5px;border:1px solid var(--line);border-radius:5px;background:var(--control);color:var(--ink);font:inherit;text-align:center}
 .custom-loop-fields input[aria-invalid=true]{border-color:#e3a693}
-#mobile-dock{display:none}
+#mobile-dock,#apply-range{display:none}
 @media (max-width:700px), (max-width:950px) and (pointer:coarse){
  main{padding-bottom:calc(var(--mobile-dock-height,124px) + 22px)}
  #mobile-dock{display:block;position:fixed;inset:auto 0 0;z-index:10;box-sizing:border-box;background:var(--dock-bg);border-top:1px solid var(--dock-border);padding:6px max(12px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
@@ -218,16 +218,24 @@ html[lang="en"] header .credit {
  .transport-buttons{display:inline-flex;align-items:center;gap:4px}
  .transport-buttons #play,.transport-buttons .note-nav{min-height:44px;min-width:44px}
  .transport-buttons #play{min-width:52px}
- .dock-second{display:flex;justify-content:space-between;align-items:start;gap:5px;border-top:1px solid var(--dock-border);margin-top:5px;padding-top:5px}
- .dock-second select{min-height:38px;max-width:100%;padding:3px 4px;font-size:13px}
- .dock-second #loop-toggle{min-width:37px;min-height:38px;padding:3px}
- .dock-second .global-loop-controls{gap:4px;margin:0}
+ .dock-second{display:flex;justify-content:space-between;align-items:center;gap:5px}
+ .dock-second select,.dock-second #loop-toggle,.dock-second #mobile-loop-range{box-sizing:border-box;height:36px;min-height:36px;max-width:100%;padding:0 6px;font-size:13px}
+ .dock-second #loop-toggle{min-width:36px;padding:0}
+ .dock-second .global-loop-controls{gap:4px;margin:0;flex-wrap:nowrap;align-items:center}
  .dock-second .global-loop-controls>label>span,.dock-second #speed-label>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  .dock-second #speed-label{display:flex;align-items:center;gap:4px}
  .dock-second .global-loop-controls>button{order:-2}
- #mobile-loop-range{order:1;font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
- .custom-loop-fields{flex-basis:100%;order:2}
+ .dock-second #mobile-loop-range{order:1;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap;background:var(--control);border-color:var(--dock-border)}
+ #mobile-loop-range[hidden]{display:none}
+ .dock-scrubber{display:flex;align-items:center;min-height:24px;padding:0 2px;box-sizing:border-box}
+ .dock-scrubber #seek{width:100%;margin:0;min-height:24px;accent-color:var(--accent)}
+ .slider:not(:has(#seek)){display:none}
+ .dock-second .custom-loop-fields{display:none;position:absolute;inset:auto 12px 100%;z-index:11;padding:9px;justify-content:center;align-items:center;background:var(--dock-bg);border:1px solid var(--dock-border);border-radius:8px;box-shadow:0 3px 16px #0006}
+ .dock-second .custom-loop-fields[data-editing=true]:not([hidden]){display:flex}
+ .dock-second #loop-length-error{flex-basis:100%;text-align:center}
+
  .custom-loop-fields label{font-size:12px}
+ .dock-second #apply-range{display:inline-block;padding:4px 8px;font-size:12px}
  #mobile-dock #loop-length-error{font-size:12px;margin:4px 0 0;color:#f2bdb2}
 }
 </style>
@@ -284,7 +292,7 @@ html[lang="en"] header .credit {
 </div>
 <label><input id="midi-audio" type="checkbox"> <span data-fa="صدای شبیه‌سازی‌شدهٔ نمای انتخابی" data-en="Synthesized sound for current view">صدای شبیه‌سازی‌شدهٔ نمای انتخابی</span></label>
 </div>
-<div class="slider" dir="ltr">
+<div class="slider" dir="ltr"><span id="seek-anchor" hidden></span>
 <input id="seek" type="range" min="0" value="0" step=".001" aria-label="موقعیت پخش" data-fa-label="موقعیت پخش" data-en-label="Playback position">
 <output id="time" for="seek"></output>
 </div>
@@ -292,8 +300,9 @@ html[lang="en"] header .credit {
 <div id="custom-loop-label" class="custom-loop-fields" hidden>
 <label><span data-fa="میزان شروع" data-en="Start bar">Start bar</span> <input id="custom-from" type="text" inputmode="numeric" aria-describedby="loop-length-error"></label>
 <label><span data-fa="میزان پایان" data-en="End bar">End bar</span> <input id="custom-to" type="text" inputmode="numeric" aria-describedby="loop-length-error"></label>
-</div>
-<span id="mobile-loop-range" dir="ltr"></span>
+<button id="apply-range" type="button" data-fa="اعمال" data-en="Apply">Apply</button>
+<span id="range-error-anchor" hidden></span></div>
+<button id="mobile-loop-range" type="button" dir="ltr" hidden></button>
 <button id="loop-toggle" type="button" aria-pressed="false"><svg class="lotus-icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7H7a4 4 0 0 0-4 4m15-4-3-3m3 3-3 3M6 17h11a4 4 0 0 0 4-4M6 17l3 3m-3-3 3-3"/></svg><span class="sr-label" id="loop-label">حلقه خاموش</span></button>
 </div>
 <p class="hint" id="loop-length-error" role="status" hidden></p>
@@ -339,8 +348,9 @@ html[lang="en"] header .credit {
 <audio id="flute-recording" preload="metadata"></audio>
 <audio id="drums-recording" preload="metadata"></audio>
 <div id="mobile-dock" aria-label="Playback controls" data-fa-label="کنترل پخش" data-en-label="Playback controls">
-<div class="dock-first"><span id="mobile-playback-time" class="dock-times" aria-hidden="true">0:00</span><span id="dock-play-anchor" hidden></span><span id="mobile-duration" class="dock-times" aria-hidden="true">4:10</span></div>
 <div class="dock-second" id="dock-settings"></div>
+<div class="dock-scrubber" id="dock-scrubber" dir="ltr"></div>
+<div class="dock-first"><span id="mobile-playback-time" class="dock-times" aria-hidden="true">0:00</span><span id="dock-play-anchor" hidden></span><span id="mobile-duration" class="dock-times" aria-hidden="true">4:10</span></div>
 </div>
 </section>
 </main>
@@ -549,13 +559,24 @@ function updateLoop(){
   loopButton.setAttribute('aria-pressed',String(Boolean(loop)));
   const numbers=new Intl.NumberFormat(language==='en'?'en':'fa-IR');
   const range=loop??(loopText.value==='custom'?customRange:null);
-  byId('mobile-loop-range').textContent=range?numbers.format(range.first+1)+'–'+numbers.format(range.last+1):'';
+  const badge=byId('mobile-loop-range');
+  const label=range?numbers.format(range.first+1)+'–'+numbers.format(range.last+1):'';
+  badge.textContent=label;
+  badge.hidden=!range;
+  badge.disabled=loopText.value!=='custom';
+  badge.setAttribute('aria-label',(language==='en'?'Loop bars ':'میزان‌های حلقه ')+label);
 }
 function applyCustomRange(){
-  if(!readCustomRange())return;
+  if(!readCustomRange())return false;
   if(loop){loop=loopAt(clock());go(loop.a,wantsPlay);}
   updateLoop();
+  return true;
 }
+function editRange(open){
+  customLabel.setAttribute('data-editing',String(open));
+}
+byId('mobile-loop-range').addEventListener('click',()=>{if(loopText.value==='custom'){editRange(true);customFrom.focus();}});
+byId('apply-range').addEventListener('click',()=>{if(applyCustomRange())editRange(false);});
 loopButton.addEventListener('click',()=>{
   if(loop){
     loop=null;
@@ -574,17 +595,19 @@ loopText.addEventListener('change',()=>{
       const first=loop?.first??measureAt(clock());
       customFrom.value=first+1;customTo.value=loop?loop.last+1:Math.min(bars.length,first+4);
     }
-    applyCustomRange();
-    customFrom.focus();
+    if(!loop)readCustomRange();
+    updateLoop();editRange(true);customFrom.focus();
   }else{
+    editRange(false);
     if(loop)loop=loopAt(loop.a);
     updateLoop();render();
   }
 });
 for(const field of [customFrom,customTo]){
-  field.addEventListener('change',applyCustomRange);
+  field.addEventListener('change',()=>{if(!mobileQuery.matches)applyCustomRange();});
   field.addEventListener('keydown',event=>{
-    if(event.key==='Enter'){event.preventDefault();applyCustomRange();}
+    if(event.key==='Enter'){event.preventDefault();if(applyCustomRange()&&mobileQuery.matches)editRange(false);}
+    if(event.key==='Escape')editRange(false);
   });
 }
 function pickRhythm(mode){
@@ -1075,7 +1098,21 @@ instrument.addEventListener('change',()=>{
 play.addEventListener('click',()=>wantsPlay?pause():start());
 prev.addEventListener('click',()=>go(onsets[Math.max(0,lowerBound(onsets,lastOnset-1e-7)-1)],false));
 next.addEventListener('click',()=>go(onsets[Math.min(onsets.length-1,lowerBound(onsets,lastOnset+1e-7))],false));
-seek.addEventListener('input',()=>go(Number(seek.value),wantsPlay));
+let mobileScrubbing=false,scrubResume=false;
+seek.addEventListener('pointerdown',()=>{
+  if(!mobileQuery.matches)return;
+  mobileScrubbing=true;scrubResume=wantsPlay;
+  if(scrubResume)pause();
+});
+function endMobileScrub(event){
+  if(!mobileScrubbing)return;
+  const resume=scrubResume;
+  mobileScrubbing=false;scrubResume=false;
+  if(event.type==='pointercancel'){if(resume)start();return;}
+  if(resume)start();
+}
+for(const type of ['pointerup','pointercancel','change'])seek.addEventListener(type,endMobileScrub);
+seek.addEventListener('input',()=>go(Number(seek.value),mobileScrubbing?false:wantsPlay));
 rate.addEventListener('change',()=>{
   recording.playbackRate=Number(rate.value);
   resetMetronome();updateMetronome(current);
@@ -1125,10 +1162,12 @@ function dockHeight(){
 function placeControls(){
   if(mobileQuery.matches){
     byId('dock-play-anchor').after(transport);
+    byId('dock-scrubber').append(seek);
     settings.append(loopControls,speedLabel);
-    dock.append(loopErrorNode);
+    byId('range-error-anchor').after(loopErrorNode);
   }else{
     byId('transport-anchor').after(transport);
+    byId('seek-anchor').after(seek);
     byId('speed-anchor').after(speedLabel);
     byId('loop-anchor').after(loopControls,loopErrorNode);
   }
