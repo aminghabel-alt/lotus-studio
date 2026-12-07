@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" dir="ltr">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lotus · Amin Ghabel</title>
 <style>
 :root{color-scheme:dark;--ink:#f6f1e7;--muted:#c0bdb0;--paper:#171d1b;--panel:#222b26;--accent:#f4c078;--line:#45524a}
@@ -185,6 +185,24 @@ html[lang="en"] header .credit {
 .global-loop-controls label{font-size:14px}
 .global-loop-controls #loop-toggle{min-width:36px;min-height:34px;padding:4px}
 .global-loop-controls #loop-toggle .lotus-icon{width:21px;height:21px}
+
+#mobile-playback-time{display:none}
+@media (max-width:700px), (max-width:950px) and (pointer:coarse){
+  main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  .transport-buttons{
+    box-sizing:border-box;position:fixed;z-index:10;
+    bottom:0;left:0;right:0;justify-content:center;gap:8px;
+    background:#29272f;border-top:1px solid #67636e;
+    padding:7px max(12px,env(safe-area-inset-right,0px)) calc(7px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+  }
+  .transport-buttons #play,.transport-buttons .note-nav{min-height:44px;min-width:44px}
+  .transport-buttons #play{min-width:52px}
+  #mobile-playback-time{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:54px;padding-inline:4px;color:#eee5c6;
+    font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+}
 </style>
 <main>
 <header>
@@ -194,7 +212,7 @@ html[lang="en"] header .credit {
 </header>
 <section aria-label="پخش و کنترل زمان" data-fa-label="پخش و کنترل زمان" data-en-label="Playback and position controls">
 <div class="transport">
-<div class="transport-buttons" dir="ltr"><button id="prev" class="note-nav" type="button" title="نت قبلی"><svg class="lotus-icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 6v12" stroke-width="2"/><path d="M18 5.8 7.5 12 18 18.2Z" fill="currentColor" stroke="none"/></svg><span class="sr-label" data-fa="نت قبلی" data-en="Previous note">نت قبلی</span></button><button id="play" type="button" aria-pressed="false"><svg class="lotus-icon icon-play" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5 19 12 8 18.5Z" fill="currentColor" stroke="none"/></svg><svg class="lotus-icon icon-pause" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 6.7v10.6m7.6-10.6v10.6" stroke-width="3"/></svg><span class="sr-label" id="play-label">پخش</span></button><button id="next" class="note-nav" type="button" title="نت بعدی"><svg class="lotus-icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 6v12" stroke-width="2"/><path d="M6 5.8 16.5 12 6 18.2Z" fill="currentColor" stroke="none"/></svg><span class="sr-label" data-fa="نت بعدی" data-en="Next note">نت بعدی</span></button></div>
+<div class="transport-buttons" dir="ltr"><button id="prev" class="note-nav" type="button" title="نت قبلی"><svg class="lotus-icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 6v12" stroke-width="2"/><path d="M18 5.8 7.5 12 18 18.2Z" fill="currentColor" stroke="none"/></svg><span class="sr-label" data-fa="نت قبلی" data-en="Previous note">نت قبلی</span></button><button id="play" type="button" aria-pressed="false"><svg class="lotus-icon icon-play" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5 19 12 8 18.5Z" fill="currentColor" stroke="none"/></svg><svg class="lotus-icon icon-pause" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 6.7v10.6m7.6-10.6v10.6" stroke-width="3"/></svg><span class="sr-label" id="play-label">پخش</span></button><button id="next" class="note-nav" type="button" title="نت بعدی"><svg class="lotus-icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 6v12" stroke-width="2"/><path d="M6 5.8 16.5 12 6 18.2Z" fill="currentColor" stroke="none"/></svg><span class="sr-label" data-fa="نت بعدی" data-en="Next note">نت بعدی</span></button><span id="mobile-playback-time" aria-hidden="true">0:00</span></div>
 <label><span data-fa="سرعت" data-en="Speed">سرعت</span> <select id="rate"><option value=".4" data-fa="۴۰٪" data-en="40%">۴۰٪</option><option value=".6" data-fa="۶۰٪" data-en="60%">۶۰٪</option><option value=".8" data-fa="۸۰٪" data-en="80%">۸۰٪</option><option value="1" selected data-fa="۱۰۰٪" data-en="100%">۱۰۰٪</option></select></label>
 <label><span data-fa="نما" data-en="View">نما</span> <select id="instrument"><option value="guitar" selected data-fa="گیتار" data-en="Guitar">گیتار</option><option value="bass" data-fa="بیس پنج‌سیم" data-en="Five-string bass">بیس پنج‌سیم</option><option value="groove" data-fa="بیس و درامز" data-en="Bass &amp; drums">بیس و درامز</option><option value="flute" data-fa="فلوت" data-en="Flute">فلوت</option></select></label>
 <div class="metro-controls"><button id="metronome" type="button" aria-pressed="false"><svg class="lotus-icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10l-2.7-15h-4.6L7 20Zm2-4h6m-4.3 1.8 5-11.2" stroke-width="1.7"/><path d="m13.7 8.5 2 .8" stroke-width="2.4"/></svg>
@@ -761,6 +779,9 @@ function render(){
   const t=current;
   seek.value=t;
   time.textContent=fmt(t-begin)+' / '+fmt(end-begin);
+  const mobileTime=byId('mobile-playback-time');
+  const elapsed=fmt(t-begin);
+  if(mobileTime.textContent!==elapsed)mobileTime.textContent=elapsed;
   updateMetronome(t);
   renderHarmony(t);
   renderGroove(t);
