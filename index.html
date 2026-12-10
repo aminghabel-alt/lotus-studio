@@ -238,48 +238,137 @@ html[lang="en"] header .credit {
  .dock-second #apply-range{display:inline-block;padding:4px 8px;font-size:12px}
  #mobile-dock #loop-length-error{font-size:12px;margin:4px 0 0;color:#f2bdb2}
 }
+
+.stem-channel{display:inline-flex;align-items:center;gap:3px}
+.stem-channel button{min-width:34px;min-height:36px;padding:3px 6px;font-size:13px;font-weight:650}
+.stem-channel .stem-mute[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#21190e}
+.stem-channel .stem-solo[aria-pressed=true]{background:var(--selection);border-color:var(--focus);color:#fff}
+
+.stem-channel .stem-level{width:80px;min-width:52px;margin:0 6px;min-height:36px;accent-color:var(--focus)}
+@media(max-width:520px){
+ .stem-buttons{display:grid;grid-template-columns:1fr;width:100%}
+ .stem-channel{display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(52px,27%);gap:4px}
+ .stem-channel .stem-level{width:100%;margin:0;min-width:0}
+}
+
+.mix-controls{width:100%}
+.stem-buttons{display:grid;width:100%;gap:0;background:var(--track);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.stem-channel{display:grid;grid-template-columns:minmax(0,1fr) 40px 40px;grid-template-areas:"name name name" "level mute solo";gap:3px 8px;align-items:center;padding:6px 10px 8px}
+.stem-channel+.stem-channel{border-top:1px solid var(--line)}
+.stem-buttons .stem-channel label,.stem-buttons .stem-channel label:has(input:checked){grid-area:name;justify-self:start;margin:0;padding:0 3px;background:transparent;border:0;border-radius:4px;min-height:26px}
+.stem-buttons .stem-channel .instrument-icon{width:21px;height:21px}
+.stem-channel .stem-level{grid-area:level;width:100%;min-width:0;margin:0;min-height:40px}
+.stem-channel .stem-mute{grid-area:mute}
+.stem-channel .stem-solo{grid-area:solo}
+.stem-channel button{width:40px;height:40px;min-height:40px;border-radius:6px}
+.special-track-name{grid-area:name;min-height:26px;padding:2px 3px}
+
+.mixer-panel{box-sizing:border-box;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--track)}
+.mixer-panel summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 12px;color:var(--ink);font-weight:650;cursor:pointer;list-style:none}
+.mixer-panel summary::-webkit-details-marker{display:none}
+.mixer-panel summary::after{content:'';width:8px;height:8px;border:solid var(--focus);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 4px}
+.mixer-panel[open] summary::after{transform:rotate(225deg);margin:4px 3px 0}
+.mixer-panel summary:focus-visible{outline:2px solid var(--focus);outline-offset:-3px}
+.mixer-panel .mix-controls{box-sizing:border-box;padding:8px 10px 10px;border-top:1px solid var(--line)}
+#dock-chords{display:none}
+#harmony-title[hidden],#harmony-strip[hidden]{display:none}
+:root[data-theme=minimal]{
+ --paper:#111314;--panel:#111314;--track:#111314;--ink:#e4e9ef;--muted:#aeb7c1;
+ --focus:#71d8cc;--selection:#224846;--accent:#edd082;--violet:#a4cbc9;
+ --line:#252a2e;--dock-bg:#111314;--dock-border:#252a2e;--control:#1b2023;--blue:#27635f;
+ font-family:system-ui,-apple-system,sans-serif;
+}
+[data-theme=minimal] body{overflow-x:clip}
+[data-theme=minimal] main{padding-bottom:calc(var(--mobile-dock-height,150px) + 22px)}
+[data-theme=minimal] section{border:0;box-shadow:none;padding-inline:0;background:transparent}
+[data-theme=minimal] .mixer-panel,[data-theme=minimal] .stem-buttons,[data-theme=minimal] .mixer-panel .mix-controls{border:0;background:transparent;overflow:visible}
+[data-theme=minimal] .stem-channel{padding-inline:0}
+[data-theme=minimal] .stem-channel+.stem-channel{border-top:1px solid var(--line);border-image:linear-gradient(var(--line),var(--line)) 1 / 1px / 0 100vmax}
+[data-theme=minimal] .mixer-panel .mix-controls{padding-inline:0}
+[data-theme=minimal] .mixer-panel summary{padding-inline:0}
+[data-theme=minimal] button,[data-theme=minimal] select,[data-theme=minimal] #language,
+[data-theme=minimal] .harmony-chord,[data-theme=minimal] .groove-label,[data-theme=minimal] .groove-bars span{
+ background:#25292c;border-color:#343b40;color:var(--ink)
+}
+[data-theme=minimal] .stem-channel button[aria-pressed=true]:is(.stem-mute){background:var(--accent);color:#171409}
+[data-theme=minimal] .stem-channel button[aria-pressed=true]:is(.stem-solo),[data-theme=minimal] .harmony-chord.active{background:#27635f;color:#e4f9f6}
+[data-theme=minimal] .harmony-bar{border-color:var(--line)}
+[data-theme=minimal] .fret{background:#222729;border-color:#41494d}
+[data-theme=minimal] .fret.home{background:#243335}
+[data-theme=minimal] .fret.open{background:#161b1d;border-right-color:#839492}
+[data-theme=minimal] .groove-lane.lane-1,[data-theme=minimal] .flute-panel{background:#1b2023}
+[data-theme=minimal] .slider:not(:has(#seek)){display:none}
+[data-theme=minimal] #mobile-dock{
+ display:flex;flex-direction:column;position:fixed;inset:auto 0 0;z-index:10;
+ background:var(--dock-bg);border-top:1px solid var(--line);
+ padding:7px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+}
+[data-theme=minimal] .dock-scrubber{display:flex;order:-3;min-height:25px}
+[data-theme=minimal] .dock-scrubber #seek{width:100%;margin:0;accent-color:var(--focus)}
+[data-theme=minimal] .dock-first{order:-2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;direction:ltr}
+[data-theme=minimal] .transport-buttons{gap:4px}
+[data-theme=minimal] .transport-buttons #play{background:var(--focus);color:#132827;border-color:var(--focus);min-height:44px;min-width:50px}
+[data-theme=minimal] .note-nav{background:transparent;border-color:transparent;min-height:44px;min-width:44px}
+[data-theme=minimal] #mobile-playback-time,[data-theme=minimal] #mobile-duration{display:inline;white-space:nowrap;color:var(--muted);font-size:12px}
+[data-theme=minimal] #mobile-playback-time{justify-self:start}
+[data-theme=minimal] #mobile-duration{justify-self:end}
+[data-theme=minimal] .dock-second{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px;margin-top:3px}
+[data-theme=minimal] .dock-second .global-loop-controls{display:flex;align-items:center;flex-wrap:nowrap;gap:3px;margin:0}
+[data-theme=minimal] .dock-second .global-loop-controls>button{order:-2}
+[data-theme=minimal] .dock-second button,[data-theme=minimal] .dock-second select{min-height:36px;height:36px;padding:0 6px;font-size:12px}
+[data-theme=minimal] .dock-second #loop-toggle,[data-theme=minimal] .dock-second #metronome{min-width:34px;padding:0}
+[data-theme=minimal] .dock-second #dock-chords{display:block;order:-2}
+[data-theme=minimal] .dock-second #metro-controls{order:-3;gap:3px}
+[data-theme=minimal] .dock-second #speed-label{order:1}
+[data-theme=minimal] #metro-meter{display:none}
+[data-theme=minimal] .dock-second #metro-tempo{background:transparent;padding-inline:2px;color:var(--muted);font-size:12px}
+[data-theme=minimal] .dock-second .global-loop-controls>label>span,[data-theme=minimal] .dock-second #speed-label>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[data-theme=minimal] .dock-second .custom-loop-fields{display:none;position:absolute;inset:auto 12px 100%;z-index:11;padding:9px;justify-content:center;align-items:center;background:var(--dock-bg);border:1px solid var(--line);border-radius:8px}
+[data-theme=minimal] .dock-second .custom-loop-fields[data-editing=true]:not([hidden]){display:flex}
+[data-theme=minimal] .dock-second #apply-range{display:inline-block}
 </style>
 <main>
 <header>
 <div><h1><bdi>Lotus</bdi></h1><p class="credit"><span data-fa="آهنگسازی و تنظیم · امین قابل" data-en="Composed &amp; arranged by Amin Ghabel">آهنگسازی و تنظیم · امین قابل</span></p>
 <p><span data-fa="استودیوی تمرین" data-en="Practice Studio">استودیوی تمرین</span></p></div>
-<div class="theme-language"><select id="theme" aria-label="Theme" data-fa-label="تم" data-en-label="Theme"><option value="studio" data-fa="تم استودیو" data-en="Studio theme">Studio theme</option><option value="wood" data-fa="تم چوبی" data-en="Wood theme">Wood theme</option></select><select id="language" aria-label="زبان رابط / Interface language"><option value="fa">فارسی</option><option value="en" selected>English</option></select></div>
+<div class="theme-language"><select id="theme" aria-label="Theme" data-fa-label="تم" data-en-label="Theme"><option value="minimal" data-fa="تم مشکی" data-en="Minimal Black">Minimal Black</option><option value="studio" data-fa="تم استودیو" data-en="Studio theme">Studio theme</option><option value="wood" data-fa="تم چوبی" data-en="Wood theme">Wood theme</option></select><select id="language" aria-label="زبان رابط / Interface language"><option value="fa">فارسی</option><option value="en" selected>English</option></select></div>
 </header>
 <section aria-label="پخش و کنترل زمان" data-fa-label="پخش و کنترل زمان" data-en-label="Playback and position controls">
 <div class="transport">
 <span id="transport-anchor" hidden></span><div class="transport-buttons" dir="ltr"><button id="prev" class="note-nav" type="button" title="نت قبلی"><svg class="lotus-icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 6v12" stroke-width="2"/><path d="M18 5.8 7.5 12 18 18.2Z" fill="currentColor" stroke="none"/></svg><span class="sr-label" data-fa="نت قبلی" data-en="Previous note">نت قبلی</span></button><button id="play" type="button" aria-pressed="false"><svg class="lotus-icon icon-play" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5 19 12 8 18.5Z" fill="currentColor" stroke="none"/></svg><svg class="lotus-icon icon-pause" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 6.7v10.6m7.6-10.6v10.6" stroke-width="3"/></svg><span class="sr-label" id="play-label">پخش</span></button><button id="next" class="note-nav" type="button" title="نت بعدی"><svg class="lotus-icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 6v12" stroke-width="2"/><path d="M6 5.8 16.5 12 6 18.2Z" fill="currentColor" stroke="none"/></svg><span class="sr-label" data-fa="نت بعدی" data-en="Next note">نت بعدی</span></button></div>
 <span id="speed-anchor" hidden></span><label id="speed-label"><span data-fa="سرعت" data-en="Speed">سرعت</span> <select id="rate"><option value=".4" data-fa="۴۰٪" data-en="40%">۴۰٪</option><option value=".6" data-fa="۶۰٪" data-en="60%">۶۰٪</option><option value=".8" data-fa="۸۰٪" data-en="80%">۸۰٪</option><option value="1" selected data-fa="۱۰۰٪" data-en="100%">۱۰۰٪</option></select></label>
 <label><span data-fa="نما" data-en="View">نما</span> <select id="instrument"><option value="guitar" selected data-fa="گیتار" data-en="Guitar">گیتار</option><option value="bass" data-fa="بیس پنج‌سیم" data-en="Five-string bass">بیس پنج‌سیم</option><option value="groove" data-fa="بیس و درامز" data-en="Bass &amp; drums">بیس و درامز</option><option value="flute" data-fa="فلوت" data-en="Flute">فلوت</option></select></label>
-<div class="metro-controls"><button id="metronome" type="button" aria-pressed="false"><svg class="lotus-icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10l-2.7-15h-4.6L7 20Zm2-4h6m-4.3 1.8 5-11.2" stroke-width="1.7"/><path d="m13.7 8.5 2 .8" stroke-width="2.4"/></svg>
+<span id="metro-anchor" hidden></span><div class="metro-controls" id="metro-controls"><button id="metronome" type="button" aria-pressed="false"><svg class="lotus-icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10l-2.7-15h-4.6L7 20Zm2-4h6m-4.3 1.8 5-11.2" stroke-width="1.7"/><path d="m13.7 8.5 2 .8" stroke-width="2.4"/></svg>
 <span class="sr-label" id="metro-label">روشن کردن مترونوم</span></button>
 <output class="metro-display" id="metro-tempo">134 BPM</output>
 <span class="metro-meter" id="metro-meter" dir="ltr"></span></div>
+<details class="mixer-panel" id="mixer-panel"><summary><span data-fa="میکسر" data-en="Mixer">Mixer</span></summary>
 <div class="mix-controls" aria-label="انتخاب صدای سازها" data-fa-label="انتخاب صدای سازها" data-en-label="Instrument audio selection">
 <label><input name="mix-mode" id="mode-full" type="radio" checked> <span data-fa="کل آهنگ" data-en="Full mix">کل آهنگ</span></label>
 <label><input name="mix-mode" id="mode-stems" type="radio"> <span data-fa="سازهای انتخابی" data-en="Selected instruments">سازهای انتخابی</span></label>
-<div class="stem-buttons" aria-label="سازهای انتخابی" data-fa-label="سازهای انتخابی" data-en-label="Selected instruments">
-<label><input id="stem-bass" type="checkbox" checked><svg class="lotus-icon instrument-icon instrument-bass" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><defs><linearGradient id="lg-bass" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#dabb71"/><stop offset="1" stop-color="#8f6633"/></linearGradient></defs>
+<div class="stem-buttons" aria-label="سازهای انتخابی" data-fa-label="سازهای انتخابی" data-en-label="Selected instruments"><div class="stem-channel"><span class="special-track-name" data-fa="میکس کامل" data-en="Full Mix">Full Mix</span><button type="button" class="stem-mute" id="mute-full" aria-pressed="false" aria-label="Mute Full Mix" data-en-label="Mute Full Mix" data-fa-label="قطع صدای میکس کامل">M</button><button type="button" class="stem-solo" id="solo-full" aria-pressed="false" aria-label="Solo Full Mix" data-en-label="Solo Full Mix" data-fa-label="تک‌شنوی میکس کامل">S</button><input type="range" class="stem-level" id="level-full" min="0" max="100" step="1" value="100" aria-label="Full Mix volume" data-en-label="Full Mix volume" data-fa-label="بلندی صدای میکس کامل"></div><div class="stem-channel"><span class="special-track-name" data-fa="مترونوم" data-en="Metronome">Metronome</span><button type="button" class="stem-mute" id="mute-metro" aria-pressed="true" aria-label="Mute Metronome" data-en-label="Mute Metronome" data-fa-label="قطع صدای مترونوم">M</button><button type="button" class="stem-solo" id="solo-metro" aria-pressed="false" aria-label="Solo Metronome" data-en-label="Solo Metronome" data-fa-label="تک‌شنوی مترونوم">S</button><input type="range" class="stem-level" id="level-metro" min="0" max="100" step="1" value="100" aria-label="Metronome volume" data-en-label="Metronome volume" data-fa-label="بلندی صدای مترونوم"></div>
+<div class="stem-channel"><label><input id="stem-bass" type="checkbox" checked><svg class="lotus-icon instrument-icon instrument-bass" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><defs><linearGradient id="lg-bass" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#dabb71"/><stop offset="1" stop-color="#8f6633"/></linearGradient></defs>
  <g transform="rotate(39 16 16)">
  <path d="M14.6 17.1c-1.2.5-1.3-2.3-2.6-3.2-1.2-.8-2.5.2-2.1 3.1.2 1.7-.5 3-1.1 4.5-1.6 4.6 1.6 7.5 7.7 7.6 6.2 0 8.5-2.9 6.4-7.3-.6-1.3-.8-3.2-.6-4.8.2-1.5-.5-2.4-1.5-1.8-1.2.5-.9 2.1-3.4 2z" fill="url(#lg-bass)" stroke="#45351d" stroke-width=".7"/>
  <path d="M17 17.5c2.4.3 3.8 3.6 4.1 6.2.1 1.9-1.5 3-4.2 2.7h-3.7v-8.6z" fill="#25353b"/>
  <path d="M14.9 3.1h2.2v18.4h-2.2z" fill="#c39252"/><path d="M14.6 1.3 18 2v3.2l-3.4-.2z" fill="#c79b57"/>
  <path d="M18 1.8h1.2M18 2.9h1.2M18 4h1.2m-5.3 18.3h4.8m-4.8 2.7h4.8" stroke="#bfc2bd" stroke-width=".8" stroke-linecap="round"/>
- <path d="M15.6 3.6v21.4m.8-21.4v21.4" stroke="#f4e3ba" stroke-width=".3"/></g></svg> <span data-fa="بیس" data-en="Bass">بیس</span></label>
-<label><input id="stem-guitar" type="checkbox" checked><svg class="lotus-icon instrument-icon instrument-guitar" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><defs><linearGradient id="lg-wood" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f8dba4"/><stop offset="1" stop-color="#a76535"/></linearGradient></defs>
+ <path d="M15.6 3.6v21.4m.8-21.4v21.4" stroke="#f4e3ba" stroke-width=".3"/></g></svg> <span data-fa="بیس" data-en="Bass">بیس</span></label><button type="button" class="stem-mute" id="mute-bass" aria-pressed="false" aria-label="Mute Bass" data-en-label="Mute Bass" data-fa-label="قطع صدای بیس">M</button><button type="button" class="stem-solo" id="solo-bass" aria-pressed="false" aria-label="Solo Bass" data-en-label="Solo Bass" data-fa-label="تک‌شنوی بیس">S</button><input type="range" class="stem-level" id="level-bass" min="0" max="100" step="1" value="100" aria-label="Bass volume" data-en-label="Bass volume" data-fa-label="بلندی صدای بیس"></div>
+<div class="stem-channel"><label><input id="stem-guitar" type="checkbox" checked><svg class="lotus-icon instrument-icon instrument-guitar" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><defs><linearGradient id="lg-wood" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f8dba4"/><stop offset="1" stop-color="#a76535"/></linearGradient></defs>
  <g transform="rotate(39 16 16)">
  <path d="M13.8 14.5c-1.6-.4-4.1.4-4 3.1.1 1.4-.7 2.4-1.4 3.6-2.2 4.1.8 7.8 7.6 7.8 6.7 0 9.7-3.7 7.5-7.8-.6-1.2-1.4-2.2-1.4-3.6.1-2.7-2.4-3.5-4-3.1z" fill="#61341e" stroke="#38251a" stroke-width=".6"/>
  <path d="M13.8 13.8c-1.6-.4-4.1.4-4 3.1.1 1.4-.7 2.4-1.4 3.6-2.2 4.1.8 7.5 7.6 7.5 6.7 0 9.7-3.4 7.5-7.5-.6-1.2-1.4-2.2-1.4-3.6.1-2.7-2.4-3.5-4-3.1z" fill="url(#lg-wood)" stroke="#ffedc8" stroke-width=".55"/>
  <circle cx="16" cy="19.3" r="2.8" fill="#bc824d"/><circle cx="16" cy="19.3" r="2" fill="#36271e"/>
  <path d="M14.8 4h2.4v13.8h-2.4z" fill="#624737"/><path d="M14.6 1.9h2.8l.45 4h-3.7z" fill="#8f6947"/>
  <path d="M13.6 2.8h.8m3.3 0h.8m-4.9 1.5h.8m3.3 0h.8M12.7 24h6.6" stroke="#433228" stroke-width="1" stroke-linecap="round"/>
- <path d="M15.5 3.1v20.8m1-20.8v20.8" stroke="#fae9c2" stroke-width=".28"/></g></svg> <span data-fa="گیتار" data-en="Guitar">گیتار</span></label>
-<label><input id="stem-flute" type="checkbox"><svg class="lotus-icon instrument-icon instrument-flute" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><defs><linearGradient id="lg-flute" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#666e77"/><stop offset=".48" stop-color="#f2f5f6"/><stop offset=".72" stop-color="#aab4bc"/><stop offset="1" stop-color="#59646c"/></linearGradient></defs>
+ <path d="M15.5 3.1v20.8m1-20.8v20.8" stroke="#fae9c2" stroke-width=".28"/></g></svg> <span data-fa="گیتار" data-en="Guitar">گیتار</span></label><button type="button" class="stem-mute" id="mute-guitar" aria-pressed="false" aria-label="Mute Guitar" data-en-label="Mute Guitar" data-fa-label="قطع صدای گیتار">M</button><button type="button" class="stem-solo" id="solo-guitar" aria-pressed="false" aria-label="Solo Guitar" data-en-label="Solo Guitar" data-fa-label="تک‌شنوی گیتار">S</button><input type="range" class="stem-level" id="level-guitar" min="0" max="100" step="1" value="100" aria-label="Guitar volume" data-en-label="Guitar volume" data-fa-label="بلندی صدای گیتار"></div>
+<div class="stem-channel"><label><input id="stem-flute" type="checkbox"><svg class="lotus-icon instrument-icon instrument-flute" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><defs><linearGradient id="lg-flute" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#666e77"/><stop offset=".48" stop-color="#f2f5f6"/><stop offset=".72" stop-color="#aab4bc"/><stop offset="1" stop-color="#59646c"/></linearGradient></defs>
  <g transform="rotate(45 16 16)">
  <rect x="14.3" y="1.1" width="3.4" height="29.7" rx="1.5" fill="url(#lg-flute)" stroke="#e1e6e9" stroke-width=".4"/>
  <ellipse cx="16" cy="5.6" rx=".8" ry="1.2" fill="#36424b"/>
  <path d="M14.2 9h3.6m-3.6 16.8h3.6M18 10v17.4" stroke="#8c9daa" stroke-width=".7"/>
- <path d="M18 11.6h1.7m-1.7 2.4h1.7m-1.7 2.4h1.7m-1.7 2.4h1.7m-1.7 2.4h1.7m-1.7 2.4h1.7m-1.7 2.4h1.7" stroke="#e6edf2" stroke-width="1.45" stroke-linecap="round"/></g></svg> <span data-fa="فلوت" data-en="Flute">فلوت</span></label>
-<label><input id="stem-drums" type="checkbox"><svg class="lotus-icon instrument-icon instrument-drums" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><defs><linearGradient id="lg-drum" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f38273"/><stop offset="1" stop-color="#943b43"/></linearGradient></defs>
+ <path d="M18 11.6h1.7m-1.7 2.4h1.7m-1.7 2.4h1.7m-1.7 2.4h1.7m-1.7 2.4h1.7m-1.7 2.4h1.7m-1.7 2.4h1.7" stroke="#e6edf2" stroke-width="1.45" stroke-linecap="round"/></g></svg> <span data-fa="فلوت" data-en="Flute">فلوت</span></label><button type="button" class="stem-mute" id="mute-flute" aria-pressed="false" aria-label="Mute Flute" data-en-label="Mute Flute" data-fa-label="قطع صدای فلوت">M</button><button type="button" class="stem-solo" id="solo-flute" aria-pressed="false" aria-label="Solo Flute" data-en-label="Solo Flute" data-fa-label="تک‌شنوی فلوت">S</button><input type="range" class="stem-level" id="level-flute" min="0" max="100" step="1" value="100" aria-label="Flute volume" data-en-label="Flute volume" data-fa-label="بلندی صدای فلوت"></div>
+<div class="stem-channel"><label><input id="stem-drums" type="checkbox"><svg class="lotus-icon instrument-icon instrument-drums" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><defs><linearGradient id="lg-drum" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f38273"/><stop offset="1" stop-color="#943b43"/></linearGradient></defs>
  <g stroke="#c1c6cd" stroke-width=".75" stroke-linecap="round"><path d="M5 8v17m0-4-2.8 6m2.8-6 2.9 6M26.6 7.6v17m0-4-3 6m3-6 3 6M10 22.9l-2.7 5m15.4-5 2.5 5"/></g>
  <path d="M1.1 8.1q4-3.8 8.1 0-3.8 1.6-8.1 0m21-1.4q4.4-2.8 8.9.9-4.2 1.2-8.9-.9" fill="#d2a35a" stroke="#f1cb80" stroke-width=".45"/>
  <rect x="8" y="9.5" width="7" height="6.8" rx="1.6" fill="url(#lg-drum)" stroke="#c4b8b8" stroke-width=".5"/>
@@ -287,9 +376,10 @@ html[lang="en"] header .credit {
  <path d="M3.3 15.8h6.5v5H3.3zM23.4 15.4h6v7.1h-6z" fill="url(#lg-drum)" stroke="#c4b8b8" stroke-width=".5"/>
  <ellipse cx="16.2" cy="21.4" rx="7.1" ry="7.5" fill="#464b56" stroke="#c3c6d0" stroke-width="1.1"/>
  <ellipse cx="16.2" cy="21.4" rx="5.4" ry="5.8" fill="#727985" stroke="#393e47" stroke-width=".6"/>
- <circle cx="18.9" cy="24" r="1.05" fill="#252a32"/></svg> <span data-fa="درامز" data-en="Drums">درامز</span></label>
+ <circle cx="18.9" cy="24" r="1.05" fill="#252a32"/></svg> <span data-fa="درامز" data-en="Drums">درامز</span></label><button type="button" class="stem-mute" id="mute-drums" aria-pressed="false" aria-label="Mute Drums" data-en-label="Mute Drums" data-fa-label="قطع صدای درامز">M</button><button type="button" class="stem-solo" id="solo-drums" aria-pressed="false" aria-label="Solo Drums" data-en-label="Solo Drums" data-fa-label="تک‌شنوی درامز">S</button><input type="range" class="stem-level" id="level-drums" min="0" max="100" step="1" value="100" aria-label="Drums volume" data-en-label="Drums volume" data-fa-label="بلندی صدای درامز"></div>
 </div>
 </div>
+</details>
 <label><input id="midi-audio" type="checkbox"> <span data-fa="صدای شبیه‌سازی‌شدهٔ نمای انتخابی" data-en="Synthesized sound for current view">صدای شبیه‌سازی‌شدهٔ نمای انتخابی</span></label>
 </div>
 <div class="slider" dir="ltr"><span id="seek-anchor" hidden></span>
@@ -348,7 +438,7 @@ html[lang="en"] header .credit {
 <audio id="flute-recording" preload="metadata"></audio>
 <audio id="drums-recording" preload="metadata"></audio>
 <div id="mobile-dock" aria-label="Playback controls" data-fa-label="کنترل پخش" data-en-label="Playback controls">
-<div class="dock-second" id="dock-settings"></div>
+<div class="dock-second" id="dock-settings"><button type="button" id="dock-chords" aria-pressed="true" data-fa="آکورد" data-en="Chords">Chords</button></div>
 <div class="dock-scrubber" id="dock-scrubber" dir="ltr"></div>
 <div class="dock-first"><span id="mobile-playback-time" class="dock-times" aria-hidden="true">0:00</span><span id="dock-play-anchor" hidden></span><span id="mobile-duration" class="dock-times" aria-hidden="true">4:10</span></div>
 </div>
@@ -382,7 +472,7 @@ const stems=[
   {id:'bass',element:byId('bass-recording'),shift:0},
   {id:'flute',element:byId('flute-recording'),shift:0},
   {id:'drums',element:byId('drums-recording'),shift:0}
-].map(stem=>({...stem,control:byId('stem-'+stem.id),starting:false}));
+].map(stem=>({...stem,control:byId('stem-'+stem.id),mute:byId('mute-'+stem.id),solo:byId('solo-'+stem.id),volume:byId('level-'+stem.id),starting:false}));
 const begin=-alignment;
 let end=250.746644-alignment;
 const nameOf=p=>['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B'][p%12]+(Math.floor(p/12)-1);
@@ -604,19 +694,25 @@ loopText.addEventListener('change',()=>{
   }
 });
 for(const field of [customFrom,customTo]){
-  field.addEventListener('change',()=>{if(!mobileQuery.matches)applyCustomRange();});
+  field.addEventListener('change',()=>{if(!usesDock())applyCustomRange();});
   field.addEventListener('keydown',event=>{
-    if(event.key==='Enter'){event.preventDefault();if(applyCustomRange()&&mobileQuery.matches)editRange(false);}
+    if(event.key==='Enter'){event.preventDefault();if(applyCustomRange()&&usesDock())editRange(false);}
     if(event.key==='Escape')editRange(false);
   });
 }
 function pickRhythm(mode){
+  fullChannel.solo.setAttribute('aria-pressed','false');
+  metroChannel.solo.setAttribute('aria-pressed','false');
   const full=mode==='full';
   fullMode.checked=full;
   stemsMode.checked=!full;
+  if(full)for(const stem of stems)stem.solo.setAttribute('aria-pressed','false');
   if(!full)for(const stem of stems){
     stem.control.checked=stem.id==='drums'||(mode==='pair'&&stem.id==='bass');
+    stem.mute.setAttribute('aria-pressed','false');
+    stem.solo.setAttribute('aria-pressed','false');
   }
+  if(wantsPlay)prepareMixerVolume();
   syncStems(recording.currentTime,wantsPlay,true);
 }
 byId('rhythm-drums').addEventListener('click',()=>pickRhythm('drums'));
@@ -787,6 +883,15 @@ const beatMarks=bars.flatMap(bar=>Array.from({length:bar.meter},(_,beat)=>({
   accent:beat===0?2:bar.meter===7&&beat===4?1:0
 })));
 let metEnabled=false,metContext=null,metBus=null,metIndex=0,metDisplayKey=null;
+const fullChannel={element:recording,volume:byId('level-full'),mute:byId('mute-full'),solo:byId('solo-full')};
+const metroChannel={volume:byId('level-metro'),mute:byId('mute-metro'),solo:byId('solo-metro')};
+function mixerSoloActive(){
+  return isPressed(fullChannel.solo)||isPressed(metroChannel.solo)||stems.some(stem=>isPressed(stem.solo));
+}
+function metronomeAudible(){
+  return metEnabled&&(!mixerSoloActive()||isPressed(metroChannel.solo));
+}
+
 function updateMetronome(t){
   const bar=bars[measureAt(t)];
   const bpm=134*Number(rate.value);
@@ -800,9 +905,10 @@ function updateMetronome(t){
   metLabel.textContent=label;
   metButton.title=label;
   metButton.setAttribute('aria-pressed',String(metEnabled));
+  metroChannel.mute.setAttribute('aria-pressed',String(!metEnabled));
 }
 async function prepareMetronome(){
-  if(!metEnabled)return;
+  if(!metronomeAudible())return;
   try{
     const Audio=window.AudioContext||window.webkitAudioContext;
     metContext ||= new Audio();
@@ -812,7 +918,7 @@ async function prepareMetronome(){
     updateMetronome(current);
     return;
   }
-  if(metEnabled&&running&&!metBus)resetMetronome();
+  if(metronomeAudible()&&running&&!metBus)resetMetronome();
 }
 function stopMetronome(){
   if(!metBus)return;
@@ -821,14 +927,14 @@ function stopMetronome(){
 }
 function resetMetronome(){
   stopMetronome();
-  if(!metEnabled||!running||metContext?.state!=='running')return;
+  if(!metronomeAudible()||!running||metContext?.state!=='running')return;
   metBus=metContext.createGain();
-  metBus.gain.value=.45;
+  metBus.gain.value=.45*Number(metroChannel.volume.value)/100;
   metBus.connect(metContext.destination);
   metIndex=lowerBound(beatMarks,clock()-.018,beat=>beat.at);
 }
 function tickMetronome(t){
-  if(!metEnabled||recording.seeking||recording.readyState<2)return;
+  if(!metronomeAudible()||recording.seeking||recording.readyState<2)return;
   if(!metBus)resetMetronome();
   if(!metBus)return;
   const speed=recording.playbackRate;
@@ -960,20 +1066,24 @@ function stopStems(){
   for(const stem of stems)stem.element.pause();
 }
 function syncStems(master,playing,force=false){
-  recording.muted=stemsMode.checked;
-  const count=stems.filter(stem=>stem.control.checked).length;
+  const anySolo=mixerSoloActive(),fullSolo=isPressed(fullChannel.solo);
+  recording.muted=isPressed(fullChannel.mute)||!(anySolo?fullSolo:fullMode.checked);
+  setChannelVolume(fullChannel,1);
+  const channels=fullSolo||(!anySolo&&!stemsMode.checked)?[]:
+    stems.filter(stem=>!isPressed(stem.mute)&&(anySolo?isPressed(stem.solo):stem.control.checked));
+  const count=channels.length;
   // Headroom measured from Lotus's loudest combination at each track count.
   const level=[0,.94,.55,.53,.51][count]??.9/Math.max(1,count);
   for(const stem of stems){
     const media=stem.element,target=master+stem.shift;
-    const audible=stemsMode.checked&&stem.control.checked&&target>=0&&target<media.duration;
+    const audible=channels.includes(stem)&&target>=0&&target<media.duration;
     media.muted=!audible;
     if(!audible||!playing||recording.seeking||recording.readyState<2){
       if(!media.paused)media.pause();
       continue;
     }
     const speed=recording.playbackRate;
-    if(media.volume!==level)media.volume=level;
+    setChannelVolume(stem,level);
     if(force||media.paused){
       if(media.readyState&&Math.abs(media.currentTime-target)>.012)media.currentTime=target;
       if(media.playbackRate!==speed)media.playbackRate=speed;
@@ -995,7 +1105,7 @@ function syncStems(master,playing,force=false){
     if(media.paused&&!stem.starting&&media.readyState){
       stem.starting=true;
       media.play().catch(()=>{
-        if(wantsPlay&&stemsMode.checked&&stem.control.checked){
+        if(wantsPlay&&channels.includes(stem)){
           audioError.textContent=tr('پخش یکی از سازهای انتخاب‌شده شروع نشد.');
           audioError.hidden=false;
         }
@@ -1032,6 +1142,7 @@ function reportAudioError(){
 }
 async function start(){
   const mine=++generation;wantsPlay=true;
+  prepareMixerVolume();
   if(current>=end){current=begin;firstFret=1;showFretWindow();}
   if(loop&&(current<loop.a||current>=loop.b))current=loop.a;
   positionRecording();
@@ -1078,14 +1189,79 @@ recording.addEventListener('playing',()=>{
   if(running&&midiAudio.checked&&!bus)startMidi();
 });
 for(const button of [fullMode,stemsMode]){
-  button.addEventListener('change',()=>syncStems(recording.currentTime,wantsPlay,true));
+  button.addEventListener('change',()=>{
+    if(fullMode.checked)for(const channel of [fullChannel,metroChannel,...stems])channel.solo.setAttribute('aria-pressed','false');
+    if(wantsPlay)prepareMixerVolume();
+    syncStems(recording.currentTime,wantsPlay,true);refreshMetronomeMix();
+  });
+}
+let mixerAudio=null,mixerReady=null;
+function setChannelVolume(channel,headroom){
+  const level=headroom*Number(channel.volume.value)/100;
+  if(channel.volumeGain){
+    if(channel.lastVolume!==level){
+      channel.volumeGain.gain.setTargetAtTime(level,mixerAudio.currentTime,.015);
+      channel.lastVolume=level;
+    }
+  }else if(channel.element.volume!==level){
+    channel.element.volume=level;
+  }
+}
+function refreshMetronomeMix(){
+  if(!metronomeAudible())stopMetronome();
+  else if(wantsPlay)prepareMetronome();
+  updateMetronome(current);
+}
+
+function prepareMixerVolume(){
+  if(mixerReady)return;
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!Audio?.prototype.createMediaElementSource)return;
+  try{
+    mixerAudio ||= new Audio();
+    mixerReady=mixerAudio.resume().then(()=>{
+      for(const stem of [fullChannel,...stems]){
+        if(stem.volumeGain)continue;
+        const gain=mixerAudio.createGain();
+        gain.gain.value=stem.element.volume;
+        mixerAudio.createMediaElementSource(stem.element).connect(gain).connect(mixerAudio.destination);
+        stem.volumeGain=gain;
+        stem.element.volume=1;
+      }
+      syncStems(recording.currentTime,wantsPlay);
+    }).catch(()=>{mixerReady=null;});
+  }catch{}
+}
+function isPressed(button){return button.getAttribute('aria-pressed')==='true';}
+function updateSelectedInstruments(){
+  stemsMode.checked=true;fullMode.checked=false;
+  if(wantsPlay)prepareMixerVolume();
+  syncStems(recording.currentTime,wantsPlay);
 }
 for(const stem of stems){
-  stem.control.addEventListener('change',()=>{
-    stemsMode.checked=true;fullMode.checked=false;
+  stem.control.addEventListener('change',updateSelectedInstruments);
+  stem.volume.addEventListener('input',()=>syncStems(recording.currentTime,wantsPlay));
+  for(const button of [stem.mute,stem.solo]){
+    button.addEventListener('click',()=>{
+      button.setAttribute('aria-pressed',String(!isPressed(button)));
+      updateSelectedInstruments();
+      refreshMetronomeMix();
+    });
+  }
+}
+for(const button of [fullChannel.mute,fullChannel.solo,metroChannel.solo]){
+  button.addEventListener('click',()=>{
+    button.setAttribute('aria-pressed',String(!isPressed(button)));
+    if(button===metroChannel.solo&&isPressed(button))metEnabled=true;
+    refreshMetronomeMix();
     syncStems(recording.currentTime,wantsPlay);
   });
 }
+metroChannel.mute.addEventListener('click',()=>metButton.click());
+metroChannel.volume.addEventListener('input',()=>{
+  if(metBus)metBus.gain.setTargetAtTime(.45*Number(metroChannel.volume.value)/100,metContext.currentTime,.015);
+});
+fullChannel.volume.addEventListener('input',()=>setChannelVolume(fullChannel,1));
 instrument.addEventListener('change',()=>{
   view=views[instrument.value]??views.bass;notes=view.notes;
   showInstrument();
@@ -1100,7 +1276,7 @@ prev.addEventListener('click',()=>go(onsets[Math.max(0,lowerBound(onsets,lastOns
 next.addEventListener('click',()=>go(onsets[Math.min(onsets.length-1,lowerBound(onsets,lastOnset+1e-7))],false));
 let mobileScrubbing=false,scrubResume=false;
 seek.addEventListener('pointerdown',()=>{
-  if(!mobileQuery.matches)return;
+  if(!usesDock())return;
   mobileScrubbing=true;scrubResume=wantsPlay;
   if(scrubResume)pause();
 });
@@ -1144,23 +1320,27 @@ byId('language').addEventListener('change',event=>applyLanguage(event.target.val
 applyLanguage('en');
 const theme=byId('theme');
 function applyTheme(name){
-  const valid=name==='wood'?'wood':'studio';
+  const valid=['wood','studio','minimal'].includes(name)?name:'minimal';
   document.documentElement.dataset.theme=valid;
   theme.value=valid;
   try{localStorage.setItem('lotus-theme',valid);}catch{}
 }
-let savedTheme='studio';
-try{savedTheme=localStorage.getItem('lotus-theme')||'studio';}catch{}
+let savedTheme='minimal';
+try{savedTheme=localStorage.getItem('lotus-theme')||'minimal';}catch{}
 applyTheme(savedTheme);
-theme.addEventListener('change',()=>applyTheme(theme.value));
+theme.addEventListener('change',()=>{applyTheme(theme.value);placeControls();});
 const mobileQuery=matchMedia('(max-width:700px), (max-width:950px) and (pointer:coarse)');
 const dock=byId('mobile-dock'),transport=play.parentElement,settings=byId('dock-settings');
 const speedLabel=byId('speed-label'),loopControls=byId('loop-controls'),loopErrorNode=byId('loop-length-error');
+const usesDock=()=>mobileQuery.matches||theme.value==='minimal';
 function dockHeight(){
-  if(mobileQuery.matches)document.documentElement.style.setProperty('--mobile-dock-height',dock.getBoundingClientRect().height+'px');
+  if(usesDock())document.documentElement.style.setProperty('--mobile-dock-height',dock.getBoundingClientRect().height+'px');
 }
 function placeControls(){
-  if(mobileQuery.matches){
+  const minimal=theme.value==='minimal';
+  if(minimal)settings.append(byId('metro-controls'));
+  else byId('metro-anchor').after(byId('metro-controls'));
+  if(usesDock()){
     byId('dock-play-anchor').after(transport);
     byId('dock-scrubber').append(seek);
     settings.append(loopControls,speedLabel);
@@ -1171,8 +1351,15 @@ function placeControls(){
     byId('speed-anchor').after(speedLabel);
     byId('loop-anchor').after(loopControls,loopErrorNode);
   }
+  if(!minimal)setChordsVisible(true);
   dockHeight();
 }
+function setChordsVisible(visible){
+  byId('harmony-title').hidden=!visible;
+  byId('harmony-strip').hidden=!visible;
+  byId('dock-chords').setAttribute('aria-pressed',String(visible));
+}
+byId('dock-chords').addEventListener('click',()=>setChordsVisible(byId('harmony-strip').hidden));
 if(typeof mobileQuery.addEventListener==='function')mobileQuery.addEventListener('change',placeControls);
 else mobileQuery.addListener(placeControls);
 if(typeof ResizeObserver==='function')new ResizeObserver(dockHeight).observe(dock);
