@@ -1067,8 +1067,8 @@ function stopStems(){
 }
 function syncStems(master,playing,force=false){
   const anySolo=mixerSoloActive(),fullSolo=isPressed(fullChannel.solo);
-  recording.muted=isPressed(fullChannel.mute)||!(anySolo?fullSolo:fullMode.checked);
-  setChannelVolume(fullChannel,1);
+  const fullMuted=isPressed(fullChannel.mute)||!(anySolo?fullSolo:fullMode.checked);
+  setChannelVolume(fullChannel,1,fullMuted);
   const channels=fullSolo||(!anySolo&&!stemsMode.checked)?[]:
     stems.filter(stem=>!isPressed(stem.mute)&&(anySolo?isPressed(stem.solo):stem.control.checked));
   const count=channels.length;
@@ -1076,31 +1076,24 @@ function syncStems(master,playing,force=false){
   const level=[0,.94,.55,.53,.51][count]??.9/Math.max(1,count);
   for(const stem of stems){
     const media=stem.element,target=master+stem.shift;
-    const audible=channels.includes(stem)&&target>=0&&target<media.duration;
-    media.muted=!audible;
-    if(!audible||!playing||recording.seeking||recording.readyState<2){
+    const selected=channels.includes(stem);
+    const inRange=target>=0&&target<media.duration;
+    setChannelVolume(stem,level,!(selected&&inRange));
+    // Keep an already running track synchronized when its gain is faded out.
+    if(!inRange||!playing||recording.seeking||recording.readyState<2){
       if(!media.paused)media.pause();
       continue;
     }
+    if(!selected&&media.paused)continue;
     const speed=recording.playbackRate;
-    setChannelVolume(stem,level);
+    if(media.playbackRate!==speed)media.playbackRate=speed;
     if(force||media.paused){
-      if(media.readyState&&Math.abs(media.currentTime-target)>.012)media.currentTime=target;
-      if(media.playbackRate!==speed)media.playbackRate=speed;
+      if(media.readyState&&Math.abs(media.currentTime-target)>.025)media.currentTime=target;
       stem.lastSeek=master;
-      stem.nextAdjustment=master+.25;
-    }else if(!media.seeking&&media.readyState>=2&&master>=(stem.nextAdjustment??0)){
-      stem.nextAdjustment=master+.25;
-      const drift=target-media.currentTime;
-      const overdue=master-(stem.lastSeek??-Infinity)>3;
-      if(Math.abs(drift)>.32&&overdue){
-        media.currentTime=target;
-        stem.lastSeek=master;
-      }else{
-        const correction=Math.abs(drift)<.022?0:Math.min(.022,Math.max(-.022,drift*.14));
-        const corrected=Math.max(.25,speed+correction);
-        if(Math.abs(media.playbackRate-corrected)>.002)media.playbackRate=corrected;
-      }
+    }else if(!media.seeking&&media.readyState>=2&&master-(stem.lastSeek??-Infinity)>3
+        &&Math.abs(target-media.currentTime)>.35){
+      media.currentTime=target;
+      stem.lastSeek=master;
     }
     if(media.paused&&!stem.starting&&media.readyState){
       stem.starting=true;
@@ -1192,19 +1185,20 @@ for(const button of [fullMode,stemsMode]){
   button.addEventListener('change',()=>{
     if(fullMode.checked)for(const channel of [fullChannel,metroChannel,...stems])channel.solo.setAttribute('aria-pressed','false');
     if(wantsPlay)prepareMixerVolume();
-    syncStems(recording.currentTime,wantsPlay,true);refreshMetronomeMix();
+    syncStems(recording.currentTime,wantsPlay);refreshMetronomeMix();
   });
 }
 let mixerAudio=null,mixerReady=null;
-function setChannelVolume(channel,headroom){
-  const level=headroom*Number(channel.volume.value)/100;
+function setChannelVolume(channel,headroom,muted){
+  const level=muted?0:headroom*Number(channel.volume.value)/100;
   if(channel.volumeGain){
     if(channel.lastVolume!==level){
       channel.volumeGain.gain.setTargetAtTime(level,mixerAudio.currentTime,.015);
       channel.lastVolume=level;
     }
-  }else if(channel.element.volume!==level){
-    channel.element.volume=level;
+  }else{
+    if(channel.element.muted!==muted)channel.element.muted=muted;
+    if(channel.element.volume!==level)channel.element.volume=level;
   }
 }
 function refreshMetronomeMix(){
@@ -1227,6 +1221,7 @@ function prepareMixerVolume(){
         mixerAudio.createMediaElementSource(stem.element).connect(gain).connect(mixerAudio.destination);
         stem.volumeGain=gain;
         stem.element.volume=1;
+        stem.element.muted=false;
       }
       syncStems(recording.currentTime,wantsPlay);
     }).catch(()=>{mixerReady=null;});
@@ -1261,7 +1256,7 @@ metroChannel.mute.addEventListener('click',()=>metButton.click());
 metroChannel.volume.addEventListener('input',()=>{
   if(metBus)metBus.gain.setTargetAtTime(.45*Number(metroChannel.volume.value)/100,metContext.currentTime,.015);
 });
-fullChannel.volume.addEventListener('input',()=>setChannelVolume(fullChannel,1));
+fullChannel.volume.addEventListener('input',()=>syncStems(recording.currentTime,wantsPlay));
 instrument.addEventListener('change',()=>{
   view=views[instrument.value]??views.bass;notes=view.notes;
   showInstrument();
