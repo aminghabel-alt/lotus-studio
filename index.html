@@ -380,7 +380,6 @@ html[lang="en"] header .credit {
 </div>
 </div>
 </details>
-<label><input id="midi-audio" type="checkbox"> <span data-fa="صدای شبیه‌سازی‌شدهٔ نمای انتخابی" data-en="Synthesized sound for current view">صدای شبیه‌سازی‌شدهٔ نمای انتخابی</span></label>
 </div>
 <div class="slider" dir="ltr"><span id="seek-anchor" hidden></span>
 <input id="seek" type="range" min="0" value="0" step=".001" aria-label="موقعیت پخش" data-fa-label="موقعیت پخش" data-en-label="Playback position">
@@ -449,7 +448,7 @@ html[lang="en"] header .credit {
 'use strict';
 const byId=id=>document.getElementById(id);
 let language='en';
-const dictionary={"آهنگسازی و تنظیم · امین قابل":"Composed & arranged by Amin Ghabel","ریتم بیس و درامز · میکسر و نمای سازها":"Bass & drums · Mixer and instrument views","پخش و کنترل زمان":"Playback and position controls","پخش":"Play","مکث":"Pause","نت قبلی":"Previous note","نت بعدی":"Next note","سرعت":"Speed","۴۰٪":"40%","۶۰٪":"60%","۸۰٪":"80%","۱۰۰٪":"100%","نما":"View","بیس و درامز":"Bass & drums","بیس پنج‌سیم":"Five-string bass","گیتار":"Guitar","انتخاب صدای سازها":"Instrument audio selection","کل آهنگ":"Full mix","سازهای انتخابی":"Selected instruments","بیس":"Bass","درامز":"Drums","فلوت":"Flute","صدای شبیه‌سازی‌شدهٔ نمای انتخابی":"Synthesized sound for current view","موقعیت پخش":"Playback position","نمای دسته و موقعیت نت‌ها":"Fretboard and note positions","سیم اول بالا؛ خانهٔ کنار برچسب سیم برای نتِ سیم باز است":"First string at top. The cell beside the string label is the open string.","نمای ریتم بیس و درامز":"Bass and drum rhythm view","ضربه‌های جاری کیک":"Current kick hits","بیس + درامز":"Bass + drums","فقط درامز":"Drums only","طول حلقه":"Loop length","۲ میزان":"2 bars","۴ میزان":"4 bars","۸ میزان":"8 bars","دلخواه":"Custom","تعداد میزان":"Bars","حلقه خاموش":"Loop off","حلقه روشن":"Loop on","میزان‌ها و جای ضربه‌ها":"Bars and hit positions","طلایی · شروع بیس نزدیک ضربهٔ کیک":"Gold · Bass and kick start close together","ضربه‌ها از روی صدای ضبط‌شده تخمین زده شده‌اند. برچسب‌های کیک، اسنر و های‌هت تقریبی‌اند و علامت‌های کم‌رنگ اطمینان کمتری دارند.":"Hits are estimated from the recording. Kick, snare and hi-hat labels are approximate. Faded marks indicate lower confidence.","آکوردها · چهار میزان":"Chords · Four bars","نت تازه":"New note","نت کشیده":"Sustained note","در این لحظه صداهای MIDI روی یک سیم هم‌پوشانی دارند. این بخش ممکن است روی یک گیتار به همین شکل قابل اجرا نباشد.":"MIDI notes overlap on a single string here. This passage may require a different fingering on one guitar.","نت‌ها و زمان‌های بیس از روی ضبط تخمین زده شده‌اند. حاشیهٔ نقطه‌چین یعنی تشخیص نامطمئن‌تر یا یک نت گذرای بم که ارزش شنیدن دوباره دارد.":"Bass pitches and timing are estimated from the recording. A dashed outline flags an uncertain note or a low passing note worth checking.","ردیف بالا سیم اول است. صدا از اجرای ضبط‌شدهٔ گیتار می‌آید؛ زمان نت‌ها و آکوردها از MIDI است. جای سیم و فرت پیشنهادی است.":"The top row is string 1. Guitar notes and chords come from MIDI. String and fret positions are suggestions.","در حالت «سازهای انتخابی» می‌توانی هر ترکیبی از سازهای موجود را روشن کنی.":"Use Selected instruments to hear any combination of the available stems.","ردیف بالا سیم اول است. در حالت «سازهای انتخابی» می‌توانی هر ترکیبی از سازهای موجود را روشن کنی. جای سیم و فرت پیشنهادی است.":"The top row is string 1. Use Selected instruments to hear any combination of stems. Fret and string positions are suggestions.","سیم":"String","کیک / بم":"Kick / low","اسنر / میانی":"Snare / mid","های‌هت / زیر":"Hi-hat / high","بدون آکورد":"No chord","، میزان ":" · bar "," · همراه شروع نت بیس":" · Bass onset nearby"," · همراه کیک":" · Kick hit nearby","نت تقریبی · ":"Estimated note · ","، سیم ":" · string ","، فرت ":" · fret ","، سیم باز":" · open string","پخش یکی از سازهای انتخاب‌شده شروع نشد.":"One of the selected tracks could not start.","پخش ضبط در این مرورگر ممکن نشد. فایل را در Safari یا Chrome باز کن.":"Audio could not play in this browser. Open the file in Safari or Chrome."};
+const dictionary={"آهنگسازی و تنظیم · امین قابل":"Composed & arranged by Amin Ghabel","ریتم بیس و درامز · میکسر و نمای سازها":"Bass & drums · Mixer and instrument views","پخش و کنترل زمان":"Playback and position controls","پخش":"Play","مکث":"Pause","نت قبلی":"Previous note","نت بعدی":"Next note","سرعت":"Speed","۴۰٪":"40%","۶۰٪":"60%","۸۰٪":"80%","۱۰۰٪":"100%","نما":"View","بیس و درامز":"Bass & drums","بیس پنج‌سیم":"Five-string bass","گیتار":"Guitar","انتخاب صدای سازها":"Instrument audio selection","کل آهنگ":"Full mix","سازهای انتخابی":"Selected instruments","بیس":"Bass","درامز":"Drums","فلوت":"Flute","موقعیت پخش":"Playback position","نمای دسته و موقعیت نت‌ها":"Fretboard and note positions","سیم اول بالا؛ خانهٔ کنار برچسب سیم برای نتِ سیم باز است":"First string at top. The cell beside the string label is the open string.","نمای ریتم بیس و درامز":"Bass and drum rhythm view","ضربه‌های جاری کیک":"Current kick hits","بیس + درامز":"Bass + drums","فقط درامز":"Drums only","طول حلقه":"Loop length","۲ میزان":"2 bars","۴ میزان":"4 bars","۸ میزان":"8 bars","دلخواه":"Custom","تعداد میزان":"Bars","حلقه خاموش":"Loop off","حلقه روشن":"Loop on","میزان‌ها و جای ضربه‌ها":"Bars and hit positions","طلایی · شروع بیس نزدیک ضربهٔ کیک":"Gold · Bass and kick start close together","ضربه‌ها از روی صدای ضبط‌شده تخمین زده شده‌اند. برچسب‌های کیک، اسنر و های‌هت تقریبی‌اند و علامت‌های کم‌رنگ اطمینان کمتری دارند.":"Hits are estimated from the recording. Kick, snare and hi-hat labels are approximate. Faded marks indicate lower confidence.","آکوردها · چهار میزان":"Chords · Four bars","نت تازه":"New note","نت کشیده":"Sustained note","در این لحظه صداهای MIDI روی یک سیم هم‌پوشانی دارند. این بخش ممکن است روی یک گیتار به همین شکل قابل اجرا نباشد.":"MIDI notes overlap on a single string here. This passage may require a different fingering on one guitar.","نت‌ها و زمان‌های بیس از روی ضبط تخمین زده شده‌اند. حاشیهٔ نقطه‌چین یعنی تشخیص نامطمئن‌تر یا یک نت گذرای بم که ارزش شنیدن دوباره دارد.":"Bass pitches and timing are estimated from the recording. A dashed outline flags an uncertain note or a low passing note worth checking.","ردیف بالا سیم اول است. صدا از اجرای ضبط‌شدهٔ گیتار می‌آید؛ زمان نت‌ها و آکوردها از MIDI است. جای سیم و فرت پیشنهادی است.":"The top row is string 1. Guitar notes and chords come from MIDI. String and fret positions are suggestions.","در حالت «سازهای انتخابی» می‌توانی هر ترکیبی از سازهای موجود را روشن کنی.":"Use Selected instruments to hear any combination of the available stems.","ردیف بالا سیم اول است. در حالت «سازهای انتخابی» می‌توانی هر ترکیبی از سازهای موجود را روشن کنی. جای سیم و فرت پیشنهادی است.":"The top row is string 1. Use Selected instruments to hear any combination of stems. Fret and string positions are suggestions.","سیم":"String","کیک / بم":"Kick / low","اسنر / میانی":"Snare / mid","های‌هت / زیر":"Hi-hat / high","بدون آکورد":"No chord","، میزان ":" · bar "," · همراه شروع نت بیس":" · Bass onset nearby"," · همراه کیک":" · Kick hit nearby","نت تقریبی · ":"Estimated note · ","، سیم ":" · string ","، فرت ":" · fret ","، سیم باز":" · open string","پخش یکی از سازهای انتخاب‌شده شروع نشد.":"One of the selected tracks could not start.","پخش ضبط در این مرورگر ممکن نشد. فایل را در Safari یا Chrome باز کن.":"Audio could not play in this browser. Open the file in Safari or Chrome."};
 dictionary['تخمینی']='Estimated';
 Object.assign(dictionary,{'ضرب در دقیقه':'BPM','روشن کردن مترونوم':'Turn metronome on','خاموش کردن مترونوم':'Turn metronome off'});
 const tr=text=>language==='en'?(dictionary[text]??text):text;
@@ -490,12 +489,12 @@ function drawBoard(){
   board.replaceChildren();
 cell(tr('سیم'),'head string-head');
 fretHeaders=Array.from({length:20},(_,f)=>
-  cell(f===0?'':String(f),'head'+(f===0?' open':'')+(f>=4&&f<=8?' home':''))
+  cell(f===0?'':String(f),'head'+(f===0?' open':'')+(f>=5&&f<=8?' home':''))
 );
 cells=view.tuning.map((p,s)=>{
   cell((s+1)+' · '+nameOf(p),'str-label');
   return Array.from({length:20},(_,f)=>{
-    const target=cell('','fret'+(f===0?' open':'')+(f>=4&&f<=8?' home':''));
+    const target=cell('','fret'+(f===0?' open':'')+(f>=5&&f<=8?' home':''));
     target.style.setProperty('--string', (1+s*.26)+'px');
     return target;
   });
@@ -908,17 +907,17 @@ function updateMetronome(t){
   metroChannel.mute.setAttribute('aria-pressed',String(!metEnabled));
 }
 async function prepareMetronome(){
-  if(!metronomeAudible())return;
+  if(!metEnabled)return;
   try{
     const Audio=window.AudioContext||window.webkitAudioContext;
-    metContext ||= new Audio();
+    metContext ||= mixerAudio || new Audio();
     await metContext.resume();
   }catch{
     metEnabled=false;
     updateMetronome(current);
     return;
   }
-  if(metronomeAudible()&&running&&!metBus)resetMetronome();
+  if(metEnabled&&running&&!metBus)resetMetronome();
 }
 function stopMetronome(){
   if(!metBus)return;
@@ -927,14 +926,14 @@ function stopMetronome(){
 }
 function resetMetronome(){
   stopMetronome();
-  if(!metronomeAudible()||!running||metContext?.state!=='running')return;
+  if(!metEnabled||!running||metContext?.state!=='running')return;
   metBus=metContext.createGain();
-  metBus.gain.value=.45*Number(metroChannel.volume.value)/100;
+  metBus.gain.value=metronomeLevel();
   metBus.connect(metContext.destination);
   metIndex=lowerBound(beatMarks,clock()-.018,beat=>beat.at);
 }
 function tickMetronome(t){
-  if(!metronomeAudible()||recording.seeking||recording.readyState<2)return;
+  if(!metEnabled||recording.seeking||recording.readyState<2)return;
   if(!metBus)resetMetronome();
   if(!metBus)return;
   const speed=recording.playbackRate;
@@ -999,62 +998,6 @@ function render(){
   const fresh=shown.filter(n=>n.a===recent);
   followFrets((fresh.length?fresh:shown).map(n=>n.f));
 }
-function pluck(n,when,from){
-  const rateValue=recording.playbackRate;
-  const left=(n.b-Math.max(n.a,from))/rateValue;
-  if(left<=0)return;
-  const osc=context.createOscillator(), gain=context.createGain(), tone=context.createBiquadFilter();
-  const pitch=440*2**((n.p-69)/12);
-  osc.type='triangle';osc.frequency.value=pitch;
-  tone.type='lowpass';tone.frequency.value=Math.min(4500,10*pitch);
-  const peak=.045*(n.v/100)**1.5*(from>n.a?.60:1);
-  gain.gain.setValueAtTime(.0001,when);
-  gain.gain.exponentialRampToValueAtTime(peak,when+Math.min(.008,left/2));
-  gain.gain.exponentialRampToValueAtTime(Math.max(.00015,peak*Math.exp(-left*1.35)),when+left);
-  gain.gain.exponentialRampToValueAtTime(.0001,when+left+.025);
-  osc.connect(tone).connect(gain).connect(bus);
-  osc.start(when);osc.stop(when+left+.030);
-  osc.onended=()=>{osc.disconnect();tone.disconnect();gain.disconnect();};
-}
-const midiAudio=byId('midi-audio');
-let context=null, bus=null, scheduleIndex=0, midiGeneration=0;
-function stopMidi(){
-  midiGeneration++;
-  if(!bus)return;
-  const old=bus;bus=null;
-  old.gain.setTargetAtTime(0,context.currentTime,.008);
-  setTimeout(()=>old.disconnect(),130);
-}
-async function startMidi(){
-  stopMidi();
-  if(!midiAudio.checked||!wantsPlay)return;
-  const mine=midiGeneration;
-  try{
-    const Audio=window.AudioContext||window.webkitAudioContext;
-    context ||= new Audio();
-    await context.resume();
-  }catch{
-    if(mine===midiGeneration)midiAudio.checked=false;
-    return;
-  }
-  if(mine!==midiGeneration||!midiAudio.checked||!running)return;
-  bus=context.createGain();bus.gain.value=.82;bus.connect(context.destination);
-  const position=clock();
-  scheduleIndex=lowerBound(notes,position,n=>n.a);
-  for(const n of notes.slice(0,scheduleIndex)){
-    if(n.b>position)pluck(n,context.currentTime,position);
-  }
-  scheduleMidi(position);
-}
-function scheduleMidi(position){
-  if(!bus||recording.seeking||recording.readyState<2)return;
-  const speed=recording.playbackRate;
-  const horizon=position+.10*speed;
-  while(scheduleIndex<notes.length&&notes[scheduleIndex].a<=horizon){
-    const n=notes[scheduleIndex++];
-    pluck(n,context.currentTime+Math.max(0,(n.a-position)/speed),position);
-  }
-}
 function clock(){
   return running?Math.max(begin,Math.min(end,recording.currentTime-alignment)):current;
 }
@@ -1086,14 +1029,16 @@ function syncStems(master,playing,force=false){
     }
     if(!selected&&media.paused)continue;
     const speed=recording.playbackRate;
-    if(media.playbackRate!==speed)media.playbackRate=speed;
     if(force||media.paused){
       if(media.readyState&&Math.abs(media.currentTime-target)>.025)media.currentTime=target;
-      stem.lastSeek=master;
-    }else if(!media.seeking&&media.readyState>=2&&master-(stem.lastSeek??-Infinity)>3
-        &&Math.abs(target-media.currentTime)>.35){
-      media.currentTime=target;
-      stem.lastSeek=master;
+      if(media.playbackRate!==speed)media.playbackRate=speed;
+      stem.nextSync=master+.4;
+    }else if(!media.seeking&&media.readyState>=2&&master>=(stem.nextSync??0)){
+      stem.nextSync=master+.4;
+      const drift=target-media.currentTime;
+      const adjustment=Math.abs(drift)<.035?0:Math.min(.025,Math.max(-.025,drift*.12));
+      const corrected=speed*(1+adjustment);
+      if(Math.abs(media.playbackRate-corrected)>.003)media.playbackRate=corrected;
     }
     if(media.paused&&!stem.starting&&media.readyState){
       stem.starting=true;
@@ -1114,10 +1059,8 @@ function tick(){
     positionRecording();
     resetMetronome();
     syncStems(recording.currentTime,true,true);
-    if(midiAudio.checked)startMidi();
   }
   render();
-  scheduleMidi(current);
   tickMetronome(current);
   syncStems(recording.currentTime,true);
   frame=requestAnimationFrame(tick);
@@ -1125,7 +1068,7 @@ function tick(){
 function pause(){
   generation++;wantsPlay=false;
   current=clock();running=false;cancelAnimationFrame(frame);
-  recording.pause();stopStems();stopMidi();stopMetronome();
+  recording.pause();stopStems();stopMetronome();
   byId('play-label').textContent=tr('پخش');play.setAttribute('aria-pressed','false');
 }
 function reportAudioError(){
@@ -1142,7 +1085,6 @@ async function start(){
   recording.playbackRate=Number(rate.value);
   resetMetronome();updateMetronome(current);
   syncStems(recording.currentTime,true,true);
-  const midiReady=midiAudio.checked?startMidi():null;
   prepareMetronome();
   try{
     await recording.play();
@@ -1153,9 +1095,6 @@ async function start(){
   if(mine!==generation||!wantsPlay)return;
   running=true;audioError.hidden=true;
   resetMetronome();
-  if(midiReady)Promise.resolve(midiReady).then(()=>{
-    if(mine===generation&&midiAudio.checked&&!bus)startMidi();
-  });
   byId('play-label').textContent=tr('مکث');play.setAttribute('aria-pressed','true');
   render();
   frame=requestAnimationFrame(tick);
@@ -1175,11 +1114,10 @@ recording.addEventListener('loadedmetadata',()=>{
 });
 recording.addEventListener('ended',()=>{if(loop&&loop.b>loop.a){go(loop.a,true);return;}pause();current=end;render();});
 recording.addEventListener('error',reportAudioError);
-recording.addEventListener('waiting',()=>{stopStems();stopMidi();stopMetronome();});
+recording.addEventListener('waiting',()=>{stopStems();stopMetronome();});
 recording.addEventListener('seeking',()=>{stopStems();stopMetronome();});
 recording.addEventListener('playing',()=>{
   if(running){syncStems(recording.currentTime,true,true);if(!metBus)resetMetronome();}
-  if(running&&midiAudio.checked&&!bus)startMidi();
 });
 for(const button of [fullMode,stemsMode]){
   button.addEventListener('change',()=>{
@@ -1201,9 +1139,12 @@ function setChannelVolume(channel,headroom,muted){
     if(channel.element.volume!==level)channel.element.volume=level;
   }
 }
+function metronomeLevel(){
+  return metronomeAudible()?.45*Number(metroChannel.volume.value)/100:0;
+}
 function refreshMetronomeMix(){
-  if(!metronomeAudible())stopMetronome();
-  else if(wantsPlay)prepareMetronome();
+  if(metBus)metBus.gain.setTargetAtTime(metronomeLevel(),metContext.currentTime,.015);
+  else if(metEnabled&&wantsPlay)prepareMetronome();
   updateMetronome(current);
 }
 
@@ -1212,7 +1153,7 @@ function prepareMixerVolume(){
   const Audio=window.AudioContext||window.webkitAudioContext;
   if(!Audio?.prototype.createMediaElementSource)return;
   try{
-    mixerAudio ||= new Audio();
+    mixerAudio ||= metContext || new Audio();
     mixerReady=mixerAudio.resume().then(()=>{
       for(const stem of [fullChannel,...stems]){
         if(stem.volumeGain)continue;
@@ -1254,7 +1195,7 @@ for(const button of [fullChannel.mute,fullChannel.solo,metroChannel.solo]){
 }
 metroChannel.mute.addEventListener('click',()=>metButton.click());
 metroChannel.volume.addEventListener('input',()=>{
-  if(metBus)metBus.gain.setTargetAtTime(.45*Number(metroChannel.volume.value)/100,metContext.currentTime,.015);
+  if(metBus)metBus.gain.setTargetAtTime(metronomeLevel(),metContext.currentTime,.015);
 });
 fullChannel.volume.addEventListener('input',()=>syncStems(recording.currentTime,wantsPlay));
 instrument.addEventListener('change',()=>{
@@ -1264,7 +1205,6 @@ instrument.addEventListener('change',()=>{
 
   firstFret=1;cached=null;
   drawBoard();showFretWindow();render();
-  if(running)startMidi();
 });
 play.addEventListener('click',()=>wantsPlay?pause():start());
 prev.addEventListener('click',()=>go(onsets[Math.max(0,lowerBound(onsets,lastOnset-1e-7)-1)],false));
@@ -1288,9 +1228,7 @@ rate.addEventListener('change',()=>{
   recording.playbackRate=Number(rate.value);
   resetMetronome();updateMetronome(current);
   syncStems(recording.currentTime,wantsPlay,true);
-  if(running)startMidi();
 });
-midiAudio.addEventListener('change',()=>midiAudio.checked?startMidi():stopMidi());
 
 render();
 function applyLanguage(next){
