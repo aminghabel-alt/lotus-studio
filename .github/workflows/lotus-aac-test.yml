@@ -1,0 +1,36 @@
+name: Build Lotus AAC test assets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/lotus-aac-test.yml'
+permissions:
+  contents: write
+jobs:
+  encode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Encode isolated test files
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          mkdir -p audio-lab/aac
+          for track in guitar bass drums flute full; do
+            case "$track" in
+              guitar) channels=2; bitrate=160k; filter='adelay=2710.5:all=1,volume=-3dB,apad' ;;
+              bass) channels=1; bitrate=96k; filter='volume=-3dB,apad' ;;
+              drums) channels=2; bitrate=160k; filter='volume=-3dB,apad' ;;
+              flute) channels=2; bitrate=112k; filter='volume=-3dB,apad' ;;
+              full) channels=2; bitrate=192k; filter='volume=-3dB,apad' ;;
+            esac
+            ffmpeg -hide_banner -loglevel error -y -i "audio/$track.mp3" -map 0:a:0 -af "$filter" -ar 44100 -ac "$channels" -t 250.801 -c:a aac -b:a "$bitrate" -movflags +faststart "audio-lab/aac/$track.m4a"
+            ffprobe -v error -show_entries stream=codec_name,channels,sample_rate,duration -of compact "audio-lab/aac/$track.m4a"
+          done
+      - name: Commit isolated AAC test assets
+        run: |
+          git config user.name "lotus-audio-test[bot]"
+          git config user.email "lotus-audio-test[bot]@users.noreply.github.com"
+          git add audio-lab/aac
+          git diff --cached --quiet || git commit -m "Add aligned AAC test assets"
+          git push
