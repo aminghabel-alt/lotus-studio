@@ -217,7 +217,7 @@ function syncStems(master,playing,force=false){
       if(!media.paused)media.pause();
       continue;
     }
-    if(!selected&&media.paused)continue;
+    if(!selected){if(!media.paused)media.pause();continue;}
     const speed=recording.playbackRate;
     if(force||media.paused){
       if(media.readyState&&Math.abs(media.currentTime-target)>.025)media.currentTime=target;
@@ -226,6 +226,7 @@ function syncStems(master,playing,force=false){
     }else if(!media.seeking&&media.readyState>=2&&master>=(stem.nextSync??0)){
       stem.nextSync=master+.4;
       const drift=target-media.currentTime;
+      if(Math.abs(drift)>.15){media.currentTime=target;media.playbackRate=speed;continue;}
       const adjustment=Math.abs(drift)<.035?0:Math.min(.025,Math.max(-.025,drift*.12));
       const corrected=speed*(1+adjustment);
       if(Math.abs(media.playbackRate-corrected)>.003)media.playbackRate=corrected;
@@ -273,6 +274,7 @@ async function start(){
   if(loop&&(current<loop.a||current>=loop.b))current=loop.a;
   positionRecording();
   recording.playbackRate=Number(rate.value);
+  for(const stem of stems){stem.nextSync=0;stem.element.playbackRate=recording.playbackRate;}
   resetMetronome();updateMetronome(current);
   syncStems(recording.currentTime,true,true);
   prepareMetronome();
@@ -329,7 +331,7 @@ function prepareMixerVolume(){
       for(const stem of [fullChannel,...stems]){
         if(stem.volumeGain)continue;
         const gain=mixerAudio.createGain();
-        gain.gain.value=stem.element.volume;
+        gain.gain.value=stem.element.muted?0:stem.element.volume;
         mixerAudio.createMediaElementSource(stem.element).connect(gain).connect(mixerAudio.destination);
         stem.volumeGain=gain;
         stem.element.volume=1;
@@ -392,7 +394,7 @@ function tickMetronome(t){
 }
 
 function attachAudio(n,url){
- const element=document.createElement('audio');element.preload='auto';element.setAttribute('playsinline','');element.hidden=true;document.body.append(element);element.src=url;
+ const element=document.createElement('audio');element.preload='metadata';element.setAttribute('playsinline','');element.hidden=true;document.body.append(element);element.src=url;
  const channel={element,shift:n==='Guitar'?-2.7105:0,starting:false,volume:{get value(){return (n==='Full Mix'?100:(track(n)?.v??85))*Number(masterInput.value)/100}},mute:flag(()=>n!=='Full Mix'&&track(n)?.m),solo:flag(()=>n!=='Full Mix'&&track(n)?.s),control:{get checked(){return !!track(n)}}};
  media[n]=channel;
  if(n==='Full Mix'){recording=element;fullChannel=channel;
@@ -407,7 +409,7 @@ function attachAudio(n,url){
 function pauseAudio(){if(recording)pause();else{generation++;wantsPlay=false;running=false;cancelAnimationFrame(frame);stopMetronome();play.textContent='▶';play.setAttribute('aria-pressed','false')}}
 function seekAudio(t){if(!recording){seek.value=t;update();return}refreshLoop();go(t-alignment,wantsPlay)}
 function mix(){if(recording){syncStems(recording.currentTime,wantsPlay);refreshMetronomeMix()}}
-const oldOpen=openPiece;openPiece=function(id){pauseAudio();for(let c of Object.values(media)){c.element.removeAttribute('src');c.element.load();c.element.remove();c.volumeGain?.disconnect()}for(let n in media)delete media[n];recording=null;fullChannel=null;stems=[];mixerReady=null;metEnabled=false;updateMetronome();oldOpen(id);current=pos()-alignment;end=duration-alignment;seek.step='.001';if(isLotus()){duration=250.746644;end=duration-alignment;seek.max=duration;for(let [n,f] of Object.entries(sources))attachAudio(n,base+f+'.mp3');$('start').max=$('end').max=bars.length;}else{$('start').max=$('end').max=64}refreshLoop();lastDraw='';update()};
+const oldOpen=openPiece;openPiece=function(id){pauseAudio();for(let c of Object.values(media)){c.element.removeAttribute('src');c.element.load();c.element.remove();c.volumeGain?.disconnect()}for(let n in media)delete media[n];recording=null;fullChannel=null;stems=[];mixerReady=null;metEnabled=false;updateMetronome();oldOpen(id);if(isLotus()&&!sessions[id]){for(const t of tracks){t.v=100;t.m=!['Guitar','Bass'].includes(t.n);t.s=false;}render();}current=pos()-alignment;end=duration-alignment;seek.step='.001';if(isLotus()){duration=250.746644;end=duration-alignment;seek.max=duration;for(let [n,f] of Object.entries(sources))attachAudio(n,base+f+'.mp3');$('start').max=$('end').max=bars.length;}else{$('start').max=$('end').max=64}refreshLoop();lastDraw='';update()};
 const oldLibrary=showLibrary;showLibrary=function(){pauseAudio();oldLibrary()};
 play.onclick=()=>{if(!recording){alert('Connect the Full Mix in Studio Settings first.');return}refreshLoop();if(wantsPlay)pause();else{current=pos()-alignment;start()}};
 $('stop').onclick=()=>{pauseAudio();seekAudio(0)};
